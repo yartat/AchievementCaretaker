@@ -54,7 +54,7 @@ mkdir -p "$dir"
 # Strips the template's own comment lines, fills in the fields, and puts the schema
 # header first, which winget uses to check the file.
 render() {
-    local schema="https://aka.ms/winget-manifest.$1.1.12.0.schema.json"
+    local schema="https://aka.ms/winget-manifest.$1.1.28.0.schema.json"
     {
         echo "# yaml-language-server: \$schema=$schema"
         grep -v '^#' "$2" \
