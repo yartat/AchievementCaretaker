@@ -49,6 +49,7 @@ app ID; that still starts the library and the app ID is ignored.
 | `…_amd64.deb` | Debian or Ubuntu: `sudo apt install ./…deb`, or from the APT repository below |
 | `…-osx-x64.zip` / `…-osx-arm64.zip` | macOS, see below — **not yet tested on a Mac** |
 | [Chocolatey](https://community.chocolatey.org/packages/achievement-caretaker) | Windows, from an elevated prompt: `choco install achievement-caretaker` |
+| winget | Windows: `winget install yartat.AchievementCaretaker`, see below |
 
 Every download bundles the .NET runtime, so there is nothing to install first. The Windows
 installer is per-user: it needs no administrator, and uninstalling leaves your settings and
@@ -58,6 +59,17 @@ you choose, and removes only that folder.
 The Chocolatey package installs the **portable** build (the 64-bit or the 32-bit zip, whichever your
 machine needs) and checks its SHA-256 hash before unpacking, and adds a Start menu shortcut. Upgrade it with
 `choco upgrade achievement-caretaker`.
+
+### winget
+
+```powershell
+winget install yartat.AchievementCaretaker
+```
+
+winget installs the same per-user Windows installer as above (x64 or x86). Upgrade it with
+`winget upgrade yartat.AchievementCaretaker`. winget currently offers **version 2.1.1**; 2.3.0 is
+[awaiting review](https://github.com/microsoft/winget-pkgs/pull/505475). For 2.3.0 now, take another download from the
+table above.
 
 ### APT repository (Debian and Ubuntu, amd64)
 
