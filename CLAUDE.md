@@ -19,8 +19,7 @@ attribution is not decoration: it is a licence condition, and it must be preserv
 files' headers, the README, the release notes and `docs/ATTRIBUTION.md`. The GOG provider is
 based on [GOG Achievements Manager](https://github.com/timendum/gog_achievements) by
 Timendum. The Ubisoft Connect provider is based on [UbiSlot](https://github.com/BalTor02/UbiSlot)
-by BalTor02, [Achievements](https://github.com/PSerban93/Achievements) by PSerban93, [galaxy-integration-uplay](https://github.com/melcom-creations/galaxy-integration-uplay) by melcom and [UplayKit](https://github.com/UplayDB/UplayKit) by UplayDB, all MIT
-(`docs/UBISOFT-RESEARCH.md`). The Epic provider, the rest of the store code and the CI and packaging
+by BalTor02, [Achievements](https://github.com/PSerban93/Achievements) by PSerban93, [galaxy-integration-uplay](https://github.com/melcom-creations/galaxy-integration-uplay) by melcom and [UplayKit](https://github.com/UplayDB/UplayKit) by UplayDB, all MIT. The Epic provider, the rest of the store code and the CI and packaging
 files are this project's own work. **Do not strip an attribution when editing a file, and give a new
 file the header for what it actually derives from: see Conventions.**
 
@@ -74,7 +73,7 @@ whatever two providers need goes into `Shared` as public code. The providers are
 registered in the application's composition root (`App/Services/ServiceRegistration.cs`), since
 `Abstractions` cannot reference them. They and the
 throwaway `tools/ProviderProbe` (listed in the `.slnx` so it builds with everything, never
-published) are research, written up in `docs/EPIC-RESEARCH.md` and `docs/GOG-RESEARCH.md`.
+published) are research.
 The rules:
 
 - **Steam is a provider for achievements, not a source in the rail.** `SteamProvider` is an
@@ -124,8 +123,7 @@ The rules:
   and the achievement list's file name per product), the achievement archives
   (`%PROGRAMDATA%\Ubisoft\Ubisoft Game Launcher\cache\achievements\<id>_<hash>`, zips, **found by the
   `<id>_` prefix because the `.zip` is not always there**) and the spool (`...\spool\<user>\<id>.spool`,
-  what was earned *here*). The formats, and what a real machine has, are in `docs/UBISOFT-RESEARCH.md`;
-  read it before changing a parser. The rules that follow:
+  what was earned *here*). The rules that follow:
   - **It is an `ILocalStoreAccount`**, an `IStoreAccount` that is found rather than signed in to: no
     sign-in panel, no Switch account, no Sign out, `StoreLibraryViewModel` shows
     `UnavailableMessage` with **Look again** when the launcher is not there. `IsSignedIn` and
@@ -1317,7 +1315,7 @@ APT repository. There is no GitLab pipeline any more. `packaging/` holds the log
 | File | Does |
 |---|---|
 | `packaging/version.sh` | prints `VERSION=…`: the tag version, or the project version with a `~dev` suffix off a tag. Reads GitHub's tag variables (`GITHUB_REF_TYPE`, `GITHUB_REF_NAME`) |
-| `packaging/check-version.sh` | fails unless the tag, `Directory.Build.props`, both window titles and the release-notes heading agree |
+| `packaging/check-version.sh` | fails unless the tag, `Directory.Build.props`, the library window title and the release-notes heading agree |
 | `packaging/check-pe-arch.sh` | asserts a published Windows bundle is all one architecture |
 | `packaging/check-macho-arch.sh` | the same for a published macOS bundle: reads the Mach-O headers (thin and universal) |
 | `packaging/macos/build-app.sh` | builds `Achievement Caretaker.app` from a self-contained osx publish, signs it ad hoc and zips it with `ditto`; needs a Mac (`codesign`, `ditto`, `sips`, `iconutil`) |
@@ -1341,7 +1339,7 @@ Five things there are load-bearing:
   `check-pe-arch.sh` runs on every Windows bundle so it cannot come back.
 
 - **CI does not override the version from the tag; it refuses to release when they
-  disagree.** Two window titles are literals that cannot be driven from the assembly
+  disagree.** The library window title is a literal that cannot be driven from the assembly
   version, so overriding would ship a binary whose window said something else.
 - **Every artifact is self-contained.** A framework-dependent deb would need
   `Depends: dotnet-runtime-10.0`, which lives only in Microsoft's apt repository, so

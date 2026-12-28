@@ -10,3 +10,6 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # A release this new may still turn out to be bad.
+    cooldown:
+      default-days: 7

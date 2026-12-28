@@ -147,6 +147,16 @@ public sealed class UbisoftFileTests : IDisposable
         Assert.Empty(SpoolFile.ReadForGame(_files.Locations, "another-user", 920));
     }
 
+    [Theory]
+    [InlineData("another-user")]
+    [InlineData("..")]
+    public void Only_a_user_id_the_launcher_could_have_named_a_folder_by_is_read(string userId)
+    {
+        _files.WriteSpool(920, UbisoftFiles.Spool((3, 1_600_000_000)), userId);
+
+        Assert.Empty(SpoolFile.ReadForGame(_files.Locations, userId, 920));
+    }
+
     #endregion
 
     #region Names

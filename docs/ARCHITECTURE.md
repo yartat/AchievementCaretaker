@@ -286,8 +286,7 @@ The library window can show an Epic Games or GOG library beside Steam's: the own
 game's achievements with the signed-in player's progress. Epic is read-only. GOG's achievements can also be unlocked and re-locked: the
 achievements window has the Steam editor's checkboxes, Lock / Invert / Unlock buttons and
 Uncommitted bar, and Commit sends the changes through `IWritableStoreProvider`, which GOG and Ubisoft Connect (signed in, unlock only)
-implements. How the two stores' endpoints work is in [EPIC-RESEARCH.md](EPIC-RESEARCH.md)
-and [GOG-RESEARCH.md](GOG-RESEARCH.md); this is how the application uses them.
+implements. This is how the application uses them.
 
 - **`AchievementCaretaker.Providers.*`** has one assembly per store, each implementing
   `IStoreProvider` from `Abstractions` and using `Shared` for the session file. They are plain
@@ -349,8 +348,7 @@ What the files hold is partial and is shown as such: a game is an owned product 
 be started (`start_game`), named through the block's localization table, with the shipped name list as a
 fallback; a game the catalog gives no list for has an empty one, a game the catalog does not know has an
 error that says so, and "not earned" means "not earned here". Icons are taken out of the archives into
-`~/.sac/ubisoft/icons` and shown from there (`file:` addresses in `StoreImageCache`). The formats and
-what was found on a real machine are in [UBISOFT-RESEARCH.md](UBISOFT-RESEARCH.md).
+`~/.sac/ubisoft/icons` and shown from there (`file:` addresses in `StoreImageCache`).
 
 ### Signing in to Ubisoft (optional)
 

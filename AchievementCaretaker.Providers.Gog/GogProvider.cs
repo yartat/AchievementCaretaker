@@ -39,7 +39,7 @@ namespace AchievementCaretaker.Providers.Gog;
 /// The achievement endpoints are not a published API. They are the ones GOG
 /// Galaxy itself uses, as documented by the open-source tools
 /// <c>timendum/gog_achievements</c> and Heroic, and they can change without
-/// notice. See <c>docs/GOG-RESEARCH.md</c>.
+/// notice.
 /// </para>
 /// <para>
 /// Changing an achievement needs a token issued to the <em>game's</em> client, which

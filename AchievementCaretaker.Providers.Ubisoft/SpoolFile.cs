@@ -107,6 +107,12 @@ public static class SpoolFile
     /// <param name="gameId">The game.</param>
     public static IReadOnlyList<SpoolRecord> ReadForGame(UbisoftLocations locations, string userId, uint gameId)
     {
+        // The id names a folder, so only the form the launcher gives it is taken.
+        if (Guid.TryParse(userId, out _) == false)
+        {
+            return Array.Empty<SpoolRecord>();
+        }
+
         var path = Path.Combine(
             locations.SpoolDirectory,
             userId,

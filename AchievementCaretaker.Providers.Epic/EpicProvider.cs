@@ -3,8 +3,7 @@
  * Copyright (c) 2026 Yaroslav V Tatarenko
  *
  * Written from the endpoints that the open-source launchers Legendary
- * (https://github.com/derrod/legendary) and Heroic document for Epic Games' services;
- * see docs/EPIC-RESEARCH.md.
+ * (https://github.com/derrod/legendary) and Heroic document for Epic Games' services.
  *
  * See LICENSE in the repository root.
  */
@@ -34,8 +33,7 @@ namespace AchievementCaretaker.Providers.Epic;
 /// <para>
 /// None of these endpoints is a published API. They are the ones the Epic
 /// Games Launcher itself uses, as documented by the open-source launchers
-/// Legendary and Heroic, and they can change without notice. See
-/// <c>docs/EPIC-RESEARCH.md</c>.
+/// Legendary and Heroic, and they can change without notice.
 /// </para>
 /// <para>
 /// Nothing here writes to the account. Unlocking an Epic achievement goes

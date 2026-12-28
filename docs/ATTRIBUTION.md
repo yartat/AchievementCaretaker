@@ -78,8 +78,7 @@ Two things were deliberately **not** taken:
   which is another application's stored credential. Caretaker has the user sign in on GOG's
   own page instead.
 - **Their registry token, and their storage of secrets.** The account token comes from the
-  user's own sign-in. Unlocking and re-locking are taken from them (see
-  [GOG-RESEARCH.md](GOG-RESEARCH.md#writing)): the game's client secret is read from GOGDB's
+  user's own sign-in. Unlocking and re-locking are taken from them: the game's client secret is read from GOGDB's
   build record only when something is written, and is never logged or saved.
 
 **Neither repository publishes a licence.** By default that leaves all rights with the
@@ -128,7 +127,7 @@ The schemas of the launcher's cache files (ownership, configuration) are from th
 The C# is written for this project; the parsers are rewritten, not ported. UbiSlot unlocks achievements by
 writing the spool through `uplay_r164.dll` and a session the launcher restarts the process into; that is **not**
 part of this project. Caretaker unlocks, for a signed-in account, through the achievements service UplayKit
-documents (`WriteAchievementsReq`), which needs neither. See [UBISOFT-RESEARCH.md](UBISOFT-RESEARCH.md).
+documents (`WriteAchievementsReq`), which needs neither.
 
 All four are MIT, which asks that their copyright and permission notices travel with substantial portions.
 They are reproduced here, and the header of every file of the provider names the projects it derives from.

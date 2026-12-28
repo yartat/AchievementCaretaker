@@ -68,8 +68,8 @@ winget install yartat.AchievementCaretaker
 
 winget installs the same per-user Windows installer as above (x64 or x86). Upgrade it with
 `winget upgrade yartat.AchievementCaretaker`. winget currently offers **version 2.1.1**; 2.3.0 is
-[awaiting review](https://github.com/microsoft/winget-pkgs/pull/505475). For 2.3.0 now, take another download from the
-table above.
+[awaiting review](https://github.com/microsoft/winget-pkgs/pull/505475). For the latest version, take another download
+from the table above.
 
 ### APT repository (Debian and Ubuntu, amd64)
 
@@ -186,7 +186,7 @@ time Caretaker runs.
 
 ## Versioning
 
-Current version: **2.3.0**. [docs/RELEASE-NOTES.md](docs/RELEASE-NOTES.md) records what
+Current version: **2.4.0**. [docs/RELEASE-NOTES.md](docs/RELEASE-NOTES.md) records what
 changed in each release.
 
 ## Using the sources
@@ -310,7 +310,7 @@ launcher shows it too). **It cannot be undone**: Ubisoft's service only takes wh
 no Lock or Invert, achievements already earned are shown as fixed, and Caretaker asks before it sends.
 It changes your real account, and UbiSlot, which Caretaker's Ubisoft support is based on, warns that this
 may carry risks for it; the first one was tried on a live account and the launcher showed it at once.
-Without a sign-in nothing can be changed. See [docs/UBISOFT-RESEARCH.md](docs/UBISOFT-RESEARCH.md).
+Without a sign-in nothing can be changed.
 
 ## Building
 

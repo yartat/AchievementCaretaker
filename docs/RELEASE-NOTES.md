@@ -13,6 +13,56 @@ Achievement Manager 8.0.
 
 ---
 
+## 2.4.0 — 2026-12-28
+
+A maintenance release: newer libraries, and the findings of a Semgrep scan. What the application does is unchanged.
+
+### Changed
+
+- Updated libraries: Avalonia 12.1.4 to 12.2.2 and its WebView 12.1.1 to 12.1.2, gRPC 2.84.0 to 2.85.0,
+  Protobuf 3.36.2 to 3.37.1, Dapper 2.1.89 to 2.1.100.
+
+### Hardening
+
+None of these could be reached by a user.
+
+- The Ubisoft Connect spool is read only for a user id that is a GUID, which is how the launcher names it.
+- The database upgrade no longer builds SQL text from a table name.
+- Dependabot waits seven days before it proposes a new release of a GitHub Action.
+
+### Upgrading from 2.3.0
+
+Install 2.4.0 over 2.3.0 as usual, with Achievement Caretaker closed. Settings, ratings, caches, saved libraries
+and sign-ins in `~/.sac` are kept.
+
+### Downloads
+
+| If you are on | Take |
+|---|---|
+| 64-bit Windows | `achievement-caretaker-2.4.0-win-x64-setup.exe` to install, or `…-win-x64-portable.zip` to unzip and run |
+| 32-bit Windows | `…-win-x86-setup.exe` or `…-win-x86-portable.zip` |
+| Debian or Ubuntu (amd64) | `achievement-caretaker_2.4.0_amd64.deb`, or from the APT repository (see the README) |
+| macOS (preview) | `achievement-caretaker-2.4.0-osx-x64.zip` or `…-osx-arm64.zip`. Unsigned and **untested on a Mac**. |
+| Windows on Arm | the x64 download |
+
+Every download bundles the .NET runtime.
+
+### Verified
+
+| Check | Result |
+|---|---|
+| `dotnet build` on `AnyCPU` and `x86` with warnings as errors | 0 warnings, 0 errors |
+| `dotnet test` on Windows | all pass (a few skip off their operating system) |
+| Every window opened headless, light and dark, and the tile list scrolled | works |
+
+### Not verified
+
+- A live run against Steam and the stores after the library updates, including the sign-in page on the newer
+  WebView.
+- The installer and the macOS app.
+
+---
+
 ## 2.3.0 — 2026-11-27
 
 A security and reliability release. It follows an audit of 2.2.0; **upgrading is recommended for everyone**.
@@ -110,7 +160,7 @@ A feature release: Ubisoft Connect as a fourth source, and Steam's achievements 
   Based on [UbiSlot](https://github.com/BalTor02/UbiSlot) by BalTor02,
   [Achievements](https://github.com/PSerban93/Achievements) by PSerban93 and
   [galaxy-integration-uplay](https://github.com/melcom-creations/galaxy-integration-uplay) by melcom and
-  [UplayKit](https://github.com/UplayDB/UplayKit) by UplayDB (all MIT); see [ATTRIBUTION.md](ATTRIBUTION.md) and [UBISOFT-RESEARCH.md](UBISOFT-RESEARCH.md).
+  [UplayKit](https://github.com/UplayDB/UplayKit) by UplayDB (all MIT); see [ATTRIBUTION.md](ATTRIBUTION.md).
   **Unlocking.** Signed in, a game's achievements can be unlocked on your Ubisoft account from the achievements
   window (tick, then Commit); the launcher shows it. It cannot be undone, so there is no Lock or Invert, what is
   earned is shown as fixed, and Caretaker asks first. It changes your real account, which UbiSlot warns may carry
