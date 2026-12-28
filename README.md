@@ -68,8 +68,8 @@ winget install yartat.AchievementCaretaker
 
 winget installs the same per-user Windows installer as above (x64 or x86). Upgrade it with
 `winget upgrade yartat.AchievementCaretaker`. winget currently offers **version 2.1.1**; 2.3.0 is
-[awaiting review](https://github.com/microsoft/winget-pkgs/pull/505475). For 2.3.0 now, take another download from the
-table above.
+[awaiting review](https://github.com/microsoft/winget-pkgs/pull/505475). For the latest version, take another download
+from the table above.
 
 ### APT repository (Debian and Ubuntu, amd64)
 
@@ -186,7 +186,7 @@ time Caretaker runs.
 
 ## Versioning
 
-Current version: **2.3.0**. [docs/RELEASE-NOTES.md](docs/RELEASE-NOTES.md) records what
+Current version: **2.4.0**. [docs/RELEASE-NOTES.md](docs/RELEASE-NOTES.md) records what
 changed in each release.
 
 ## Using the sources

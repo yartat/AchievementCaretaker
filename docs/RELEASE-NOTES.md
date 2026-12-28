@@ -30,6 +30,37 @@ None of these could be reached by a user.
 - The database upgrade no longer builds SQL text from a table name.
 - Dependabot waits seven days before it proposes a new release of a GitHub Action.
 
+### Upgrading from 2.3.0
+
+Install 2.4.0 over 2.3.0 as usual, with Achievement Caretaker closed. Settings, ratings, caches, saved libraries
+and sign-ins in `~/.sac` are kept.
+
+### Downloads
+
+| If you are on | Take |
+|---|---|
+| 64-bit Windows | `achievement-caretaker-2.4.0-win-x64-setup.exe` to install, or `…-win-x64-portable.zip` to unzip and run |
+| 32-bit Windows | `…-win-x86-setup.exe` or `…-win-x86-portable.zip` |
+| Debian or Ubuntu (amd64) | `achievement-caretaker_2.4.0_amd64.deb`, or from the APT repository (see the README) |
+| macOS (preview) | `achievement-caretaker-2.4.0-osx-x64.zip` or `…-osx-arm64.zip`. Unsigned and **untested on a Mac**. |
+| Windows on Arm | the x64 download |
+
+Every download bundles the .NET runtime.
+
+### Verified
+
+| Check | Result |
+|---|---|
+| `dotnet build` on `AnyCPU` and `x86` with warnings as errors | 0 warnings, 0 errors |
+| `dotnet test` on Windows | all pass (a few skip off their operating system) |
+| Every window opened headless, light and dark, and the tile list scrolled | works |
+
+### Not verified
+
+- A live run against Steam and the stores after the library updates, including the sign-in page on the newer
+  WebView.
+- The installer and the macOS app.
+
 ---
 
 ## 2.3.0 — 2026-11-27
