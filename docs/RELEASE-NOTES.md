@@ -13,6 +13,25 @@ Achievement Manager 8.0.
 
 ---
 
+## 2.4.0 — 2026-12-28
+
+A maintenance release: newer libraries, and the findings of a Semgrep scan. What the application does is unchanged.
+
+### Changed
+
+- Updated libraries: Avalonia 12.1.4 to 12.2.2 and its WebView 12.1.1 to 12.1.2, gRPC 2.84.0 to 2.85.0,
+  Protobuf 3.36.2 to 3.37.1, Dapper 2.1.89 to 2.1.100.
+
+### Hardening
+
+None of these could be reached by a user.
+
+- The Ubisoft Connect spool is read only for a user id that is a GUID, which is how the launcher names it.
+- The database upgrade no longer builds SQL text from a table name.
+- Dependabot waits seven days before it proposes a new release of a GitHub Action.
+
+---
+
 ## 2.3.0 — 2026-11-27
 
 A security and reliability release. It follows an audit of 2.2.0; **upgrading is recommended for everyone**.
@@ -110,7 +129,7 @@ A feature release: Ubisoft Connect as a fourth source, and Steam's achievements 
   Based on [UbiSlot](https://github.com/BalTor02/UbiSlot) by BalTor02,
   [Achievements](https://github.com/PSerban93/Achievements) by PSerban93 and
   [galaxy-integration-uplay](https://github.com/melcom-creations/galaxy-integration-uplay) by melcom and
-  [UplayKit](https://github.com/UplayDB/UplayKit) by UplayDB (all MIT); see [ATTRIBUTION.md](ATTRIBUTION.md) and [UBISOFT-RESEARCH.md](UBISOFT-RESEARCH.md).
+  [UplayKit](https://github.com/UplayDB/UplayKit) by UplayDB (all MIT); see [ATTRIBUTION.md](ATTRIBUTION.md).
   **Unlocking.** Signed in, a game's achievements can be unlocked on your Ubisoft account from the achievements
   window (tick, then Commit); the launcher shows it. It cannot be undone, so there is no Lock or Invert, what is
   earned is shown as fixed, and Caretaker asks first. It changes your real account, which UbiSlot warns may carry

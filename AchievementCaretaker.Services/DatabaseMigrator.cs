@@ -67,8 +67,8 @@ public sealed class DatabaseMigrator : IDatabaseMigrator
                 );
                 """);
 
-            DropIfWithoutAccount("games");
-            DropIfWithoutAccount("store_games");
+            DropIfWithoutAccount("games", "DROP TABLE games");
+            DropIfWithoutAccount("store_games", "DROP TABLE store_games");
 
             Execute("""
                 CREATE TABLE IF NOT EXISTS games (
@@ -105,13 +105,20 @@ public sealed class DatabaseMigrator : IDatabaseMigrator
         }
     }
 
-    private void DropIfWithoutAccount(string table)
+    // A table name cannot be a parameter of DROP, so the caller gives the whole statement.
+    private void DropIfWithoutAccount(string table, string drop)
     {
-        var columns = Scalar($"SELECT COUNT(*) FROM pragma_table_info('{table}')");
-        var hasAccount = Scalar($"SELECT COUNT(*) FROM pragma_table_info('{table}') WHERE name = 'account'") > 0;
+        var name = _command.CreateParameter();
+        name.ParameterName = "$table";
+        name.Value = table;
+        _command.Parameters.Add(name);
+        var columns = Scalar("SELECT COUNT(*) FROM pragma_table_info($table)");
+        var hasAccount = Scalar("SELECT COUNT(*) FROM pragma_table_info($table) WHERE name = 'account'") > 0;
+        _command.Parameters.Clear();
+
         if (columns > 0 && hasAccount == false)
         {
-            Execute($"DROP TABLE {table}");
+            Execute(drop);
         }
     }
 

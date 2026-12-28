@@ -3,8 +3,7 @@
  * Copyright (c) 2026 Yaroslav V Tatarenko
  *
  * Written from the endpoints that the open-source launchers Legendary
- * (https://github.com/derrod/legendary) and Heroic document for Epic Games' services;
- * see docs/EPIC-RESEARCH.md.
+ * (https://github.com/derrod/legendary) and Heroic document for Epic Games' services.
  *
  * See LICENSE in the repository root.
  */

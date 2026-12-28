@@ -310,7 +310,7 @@ launcher shows it too). **It cannot be undone**: Ubisoft's service only takes wh
 no Lock or Invert, achievements already earned are shown as fixed, and Caretaker asks before it sends.
 It changes your real account, and UbiSlot, which Caretaker's Ubisoft support is based on, warns that this
 may carry risks for it; the first one was tried on a live account and the launcher showed it at once.
-Without a sign-in nothing can be changed. See [docs/UBISOFT-RESEARCH.md](docs/UBISOFT-RESEARCH.md).
+Without a sign-in nothing can be changed.
 
 ## Building
 

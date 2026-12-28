@@ -46,7 +46,7 @@ namespace AchievementCaretaker.Providers.Ubisoft;
 /// owns, but only the games a name is known for are listed. An archive exists only for games the launcher
 /// has fetched one for, so a game without one has no achievements to show (an error that says so, not an
 /// empty list, which would read as "this game has none"). The spool has only what was earned on this
-/// computer, so an achievement not in it is shown as not earned. See <c>docs/UBISOFT-RESEARCH.md</c>.
+/// computer, so an achievement not in it is shown as not earned.
 /// </para>
 /// </remarks>
 public sealed partial class UbisoftProvider : IWritableStoreProvider, ILocalStoreAccount, IDisposable, IAsyncDisposable
@@ -60,7 +60,7 @@ public sealed partial class UbisoftProvider : IWritableStoreProvider, ILocalStor
     /// <summary>Ubisoft's public CDN folder with the launcher's pictures and achievement archives; no sign-in is needed.</summary>
     private const string AssetsUrl = "https://static3.cdn.ubi.com/orbit/uplay_launcher_3_0/assets/";
 
-    // Ubisoft's own sign-in page and session service, the ones its web client uses (see docs/UBISOFT-RESEARCH.md).
+    // Ubisoft's own sign-in page and session service, the ones its web client uses.
     // The page leaves the session in its local storage; the script below hands it over in an address.
     private const string AppId = "f68a4bb5-608a-4ff2-8123-be8ef797e0a6";
     private const string GenomeId = "954e66a0-be1b-4aa0-9690-fb75201e4e9e";
